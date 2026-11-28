@@ -36,7 +36,6 @@
     }
   }
   </script>
-  <link rel="preload" as="image" href="assets/image-1.webp" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -618,85 +617,6 @@
       .cine-loader, .cine-grain { display: none !important }
       .hero-frame.on { transform: none }
     }
-
-    /* ==========================================================
-       v7 — Scroll-driven camera moves. Transform/opacity/clip only.
-       ========================================================== */
-    .hero-shade { position: absolute; inset: 0; z-index: -1; background: #04090d; opacity: 0; pointer-events: none }
-    .hero-img, .hero-copy { will-change: transform }
-
-    /* Pinned zoom-out scene */
-    .cine-scene { height: 250vh; padding: 0; background: var(--ink) }
-    .scene-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden }
-    .scene-window {
-      position: absolute; inset: 0; overflow: hidden; background: var(--ink-3);
-      clip-path: inset(24% 30% round 18px); will-change: clip-path
-    }
-    .scene-window img {
-      width: 100%; height: 100%; object-fit: cover; display: block;
-      transform: scale(1.45); will-change: transform; filter: brightness(.92)
-    }
-    .scene-window::after {
-      content: ""; position: absolute; inset: 0; pointer-events: none;
-      background: linear-gradient(180deg, rgba(7, 13, 19, .35), transparent 22%, transparent 70%, rgba(7, 13, 19, .9));
-      opacity: var(--fade, 0)
-    }
-    .scene-frame {
-      position: absolute; inset: 24% 30%; border: 1px solid rgba(227, 199, 143, .55); border-radius: 18px;
-      pointer-events: none; opacity: var(--frame, 1)
-    }
-
-    /* Scroll-zoomed photos (JS sets transform; this is the resting state) */
-    [data-zoom] { will-change: transform }
-
-    /* Headings come into focus */
-    h2 { transform-origin: left center }
-    .intro h2, .cta h2 { transform-origin: center }
-    .reveal h2, .common-head h2 {
-      transition: transform 1.7s var(--ease), filter 1.4s ease, opacity 1.2s ease, letter-spacing 1.9s var(--ease)
-    }
-    .reveal:not(.visible) h2, .common-head:not(.visible) h2 {
-      transform: scale(1.12); filter: blur(12px); opacity: 0; letter-spacing: .05em
-    }
-    .reveal { transform: translateY(60px) scale(.965) }
-
-    /* Gallery cards pop in */
-    .space-card.common-reveal { transform: scale(.9); opacity: 0; transition: transform 1.4s var(--ease), opacity 1s ease }
-    .space-card.common-reveal.visible { transform: none; opacity: 1 }
-
-    /* Staggered pops */
-    .nearby .pill, .faq-list .faq-item {
-      opacity: 0; transform: translateY(18px) scale(.9);
-      transition: opacity .7s ease, transform .9s var(--ease), border-color .3s ease, color .3s ease, background .3s ease;
-      transition-delay: calc(var(--i, 0) * 45ms)
-    }
-    .visible .nearby .pill, .faq-list.visible .faq-item { opacity: 1; transform: none }
-    .pill:hover { transition-delay: 0s }
-    .fact { animation: factIn .8s var(--ease) both }
-    .fact:nth-child(2) { animation-delay: .05s } .fact:nth-child(3) { animation-delay: .1s }
-    .fact:nth-child(4) { animation-delay: .15s } .fact:nth-child(5) { animation-delay: .2s }
-    .fact:nth-child(6) { animation-delay: .25s } .fact:nth-child(7) { animation-delay: .3s }
-    .fact:nth-child(8) { animation-delay: .35s }
-    @keyframes factIn { from { opacity: 0; transform: translateY(14px) } to { opacity: 1; transform: none } }
-
-    /* Film strip leans with scroll speed */
-    .reel { will-change: transform }
-    .reel.paused .reel-row { animation-play-state: paused }
-
-    @media(max-width:800px) {
-      .cine-grain { display: none }
-      .cine-scene { height: 200vh }
-      .scene-window { clip-path: inset(28% 10% round 14px) }
-      .scene-frame { inset: 28% 10%; border-radius: 14px }
-    }
-    @media (prefers-reduced-motion:reduce) {
-      .cine-scene { height: auto }
-      .scene-sticky { position: relative; height: 70vh }
-      .scene-window { clip-path: none !important }
-      .scene-window img { transform: none !important }
-      .scene-frame { display: none }
-      .reveal h2, .common-head h2, .space-card.common-reveal, .nearby .pill, .faq-list .faq-item { opacity: 1 !important; transform: none !important; filter: none !important }
-    }
   </style>
   <noscript>
     <style>
@@ -712,7 +632,6 @@
       .cine-loader { display: none }
       .hero-copy > div > *, .common-reveal, .common-reveal *, .common-reveal::after, .room-photo .slides, .map-card iframe { opacity: 1 !important; transform: none !important; filter: none !important; clip-path: none !important }
       .hero-frame:first-child { opacity: 1 }
-      .reveal h2, .common-head h2, .space-card, .pill, .faq-item { opacity: 1 !important; transform: none !important; filter: none !important }
     </style>
   </noscript>
 </head>
@@ -762,8 +681,7 @@
               target="_blank" data-en="WhatsApp us" data-id="Hubungi via WhatsApp">Hubungi via WhatsApp</a></div>
         </div>
       </div>
-      <div class="hero-img reveal delay1" aria-label="Reference bedroom photography"><div class="hero-frame" data-parallax=".18" style="background-image:url('assets/image-1.webp')"></div><div class="hero-frame" data-parallax=".18" data-bg="assets/Living Room/livingroom-1.webp"></div><div class="hero-frame" data-parallax=".18" data-bg="assets/Garden/garden-3.webp"></div><div class="hero-frame" data-parallax=".18" data-bg="assets/Parking/parking-2.webp"></div></div>
-      <div class="hero-shade" aria-hidden="true"></div>
+      <div class="hero-img reveal delay1" aria-label="Reference bedroom photography"><div class="hero-frame" data-parallax=".18" style="background-image:url('assets/image-1.webp')"></div><div class="hero-frame" data-parallax=".18" style="background-image:url('assets/Living Room/livingroom-1.webp')"></div><div class="hero-frame" data-parallax=".18" style="background-image:url('assets/Garden/garden-3.webp')"></div><div class="hero-frame" data-parallax=".18" style="background-image:url('assets/Parking/parking-2.webp')"></div></div>
       <div class="hero-cue" aria-hidden="true"></div>
       <div class="hero-ticks" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
     </section>
@@ -775,12 +693,6 @@
         <p data-en="Richmond Villa offers furnished private rooms for monthly rental in Sunter, North Jakarta, combining personal privacy with thoughtfully designed shared facilities. A calm, practical home base for everyday Jakarta living."
           data-id="Richmond Villa menawarkan sewa kamar bulanan berperabot di Sunter, Jakarta Utara, dengan privasi kamar pribadi dan fasilitas bersama yang tertata. Pilihan hunian yang nyaman dan praktis untuk kehidupan sehari-hari di Jakarta.">
           Richmond Villa menawarkan sewa kamar bulanan berperabot di Sunter, Jakarta Utara, dengan privasi kamar pribadi dan fasilitas bersama yang tertata. Pilihan hunian yang nyaman dan praktis untuk kehidupan sehari-hari di Jakarta.</p>
-      </div>
-    </section>
-    <section class="cine-scene" aria-hidden="true">
-      <div class="scene-sticky">
-        <div class="scene-window"><img src="assets/Garden/garden-1.webp" alt="" loading="lazy" decoding="async"></div>
-        <div class="scene-frame"></div>
       </div>
     </section>
     <section class="intro search-intro">
@@ -804,7 +716,7 @@
     <section id="room">
       <div class="wrap room">
         <div class="room-photo reveal" aria-label="Single bedroom photo gallery">
-          <div class="slides" id="roomSlides" data-zoom=".22"></div>
+          <div class="slides" id="roomSlides"></div>
           <div class="slide-nav">
             <div class="dots" id="roomDots"></div>
             <div class="slide-arrows"><button class="slide-arrow" id="prevSlide"
@@ -883,30 +795,30 @@
 
         <div class="space-grid">
           <button class="space-card living common-reveal" data-space="living" aria-label="Open Living Room gallery">
-            <img data-parallax=".07" data-zoom=".3" src="assets/Living Room/livingroom-1.webp" alt="Ruang tamu bersama Richmond Villa di Sunter" loading="lazy">
+            <img data-parallax=".07" src="assets/Living Room/livingroom-1.webp" alt="Ruang tamu bersama Richmond Villa di Sunter" loading="lazy">
             <span class="space-photo-count">4 PHOTOS</span>
             <span class="space-caption"><strong data-en="Living Room" data-id="Ruang Tamu">Ruang Tamu</strong><span data-en="Relax · Work · Unwind" data-id="Bersantai · Bekerja · Nyaman">Bersantai · Bekerja · Nyaman</span></span>
           </button>
 
           <button class="space-card kitchen common-reveal common-delay1" data-space="kitchen" aria-label="Open Kitchen gallery">
-            <img data-parallax=".07" data-zoom=".3" src="assets/Shared Kitchen/sharedkitchen-1.webp" alt="Dapur bersama penghuni Richmond Villa" loading="lazy">
+            <img data-parallax=".07" src="assets/Shared Kitchen/sharedkitchen-1.webp" alt="Dapur bersama penghuni Richmond Villa" loading="lazy">
             <span class="space-photo-count">6 PHOTOS</span>
             <span class="space-caption"><strong data-en="Shared Kitchen" data-id="Dapur Bersama">Dapur Bersama</strong><span data-en="Everyday cooking made easy" data-id="Memasak sehari-hari lebih mudah">Memasak sehari-hari lebih mudah</span></span>
           </button>
 
           <button class="space-card garden common-reveal common-delay2" data-space="garden" aria-label="Open Vertical Garden gallery">
-            <img data-parallax=".07" data-zoom=".3" src="assets/Garden/garden-1.webp" alt="Taman vertikal Richmond Villa" loading="lazy">
+            <img data-parallax=".07" src="assets/Garden/garden-1.webp" alt="Taman vertikal Richmond Villa" loading="lazy">
             <span class="space-photo-count">11 PHOTOS</span>
             <span class="space-caption"><strong data-en="Vertical Garden" data-id="Taman Vertikal">Taman Vertikal</strong><span data-en="A touch of green" data-id="Sentuhan hijau">Sentuhan hijau</span></span>
           </button>
 <button class="space-card parking common-reveal common-delay4" data-space="parking" aria-label="Open Parking gallery">
-            <img data-parallax=".07" data-zoom=".3" src="assets/Parking/parking-1.webp" alt="Area parkir dan eksterior Richmond Villa" loading="lazy">
+            <img data-parallax=".07" src="assets/Parking/parking-1.webp" alt="Area parkir dan eksterior Richmond Villa" loading="lazy">
             <span class="space-photo-count">5 PHOTOS</span>
             <span class="space-caption"><strong data-en="Parking & Exterior" data-id="Parkir & Eksterior">Parkir & Eksterior</strong><span data-en="Arrival · Access · Exterior" data-id="Kedatangan · Akses · Eksterior">Kedatangan · Akses · Eksterior</span></span>
           </button>
 
           <button class="space-card aviary common-reveal common-delay4" data-space="aviary" aria-label="Open Aviary, Birds and Koi Pond gallery">
-            <img data-parallax=".07" data-zoom=".3" src="assets/Aviary/aviary-1.webp" alt="Aviary, birds and koi pond at Richmond Villa" loading="lazy">
+            <img data-parallax=".07" src="assets/Aviary/aviary-1.webp" alt="Aviary, birds and koi pond at Richmond Villa" loading="lazy">
             <span class="space-photo-count">6 PHOTOS</span>
             <span class="space-caption"><strong data-en="Aviary, Birds & Koi Pond" data-id="Aviary, Burung & Kolam Koi">Aviary, Burung & Kolam Koi</strong><span data-en="A little nature, right at home" data-id="Nuansa alam di tengah hunian">Nuansa alam di tengah hunian</span></span>
           </button>
@@ -931,7 +843,7 @@
     </div>
 
     <section id="amenities" class="amenities">
-      <div class="amen-bg" data-parallax=".14" data-zoom=".18" aria-hidden="true" style="background-image:url('assets/Garden/garden-3.webp')"></div>
+      <div class="amen-bg" data-parallax=".14" aria-hidden="true" style="background-image:url('assets/Garden/garden-3.webp')"></div>
       <div class="wrap reveal">
         <div class="eyebrow" data-en="The Richmond experience" data-id="Pengalaman Richmond">Pengalaman Richmond</div>
         <h2 data-en="Everything you need, already here." data-id="Semua yang Anda butuhkan, sudah tersedia.">Semua yang
@@ -1205,7 +1117,7 @@
     </section>
 
     <section class="cta">
-      <div class="cta-bg" data-parallax=".16" data-zoom=".25" aria-hidden="true" style="background-image:url('assets/Living Room/livingroom-2.webp')"></div>
+      <div class="cta-bg" data-parallax=".16" aria-hidden="true" style="background-image:url('assets/Living Room/livingroom-2.webp')"></div>
       <div class="wrap reveal">
         <div class="eyebrow" data-en="Come home to Richmond" data-id="Jadikan Richmond rumah Anda">Jadikan Richmond
           rumah Anda</div>
@@ -1567,7 +1479,7 @@
       }
       if(frames.length){
         showFrame(0);
-        if(!reduce && frames.length > 1) setInterval(() => { if(scrollY < innerHeight) showFrame(heroIndex + 1); }, 6500);
+        if(!reduce && frames.length > 1) setInterval(() => showFrame(heroIndex + 1), 6500);
       }
 
       // Image wipes for the photo grid / map / room photo use the existing observer classes;
@@ -1619,107 +1531,6 @@
       addEventListener('scroll', () => { if(!ticking){ ticking = true; requestAnimationFrame(parallax); } }, {passive:true});
       addEventListener('resize', parallax);
       parallax();
-    })();
-  </script>
-
-  <script>
-    /* v7 scroll camera — one requestAnimationFrame loop, transforms only. */
-    (function(){
-      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-      // Load the remaining hero frames only after the page is ready (first frame loads first).
-      addEventListener('load', () => {
-        document.querySelectorAll('.hero-frame[data-bg]').forEach(f => {
-          f.style.backgroundImage = "url('" + f.dataset.bg + "')";
-          f.removeAttribute('data-bg');
-        });
-      }, {once:true});
-
-      // Stagger indexes for pills and FAQ rows
-      document.querySelectorAll('.nearby .pill').forEach((el, i) => el.style.setProperty('--i', i));
-      document.querySelectorAll('.faq-list .faq-item').forEach((el, i) => el.style.setProperty('--i', i));
-
-      if(reduce) return;
-
-      const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
-      const easeInOut = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-      const easeOut = t => 1 - Math.pow(1 - t, 3);
-
-      const hero = document.querySelector('.hero');
-      const heroImg = document.querySelector('.hero-img');
-      const heroCopy = document.querySelector('.hero-copy');
-      const heroShade = document.querySelector('.hero-shade');
-
-      const scene = document.querySelector('.cine-scene');
-      const sceneWin = scene && scene.querySelector('.scene-window');
-      const sceneImg = scene && scene.querySelector('.scene-window img');
-      const sceneFrame = scene && scene.querySelector('.scene-frame');
-
-      const zooms = [...document.querySelectorAll('[data-zoom]')];
-      const reel = document.querySelector('.reel');
-
-      let lastY = scrollY, lean = 0, queued = false;
-
-      function frame(){
-        queued = false;
-        const vh = innerHeight, y = scrollY;
-        const mobile = innerWidth <= 800;
-
-        // 1. Hero push-in while leaving
-        if(hero){
-          const p = clamp(y / hero.offsetHeight);
-          if(p < 1){
-            heroImg.style.scale = (1 + p * .22).toFixed(4);
-            heroCopy.style.transform = 'translate3d(0,' + (-p * 160).toFixed(1) + 'px,0) scale(' + (1 - p * .08).toFixed(4) + ')';
-            heroCopy.style.opacity = clamp(1 - p * 1.7).toFixed(3);
-            heroShade.style.opacity = (p * .75).toFixed(3);
-          }
-        }
-
-        // 2. Pinned scene: small window grows to full screen while the photo zooms out
-        if(scene){
-          const r = scene.getBoundingClientRect();
-          if(r.bottom > 0 && r.top < vh){
-            const p = clamp(-r.top / (r.height - vh));
-            const e = easeInOut(clamp(p / .85));
-            const ix = (mobile ? 10 : 30) * (1 - e), iy = (mobile ? 28 : 24) * (1 - e), rad = 18 * (1 - e);
-            sceneWin.style.clipPath = 'inset(' + iy.toFixed(2) + '% ' + ix.toFixed(2) + '% round ' + rad.toFixed(1) + 'px)';
-            sceneImg.style.transform = 'scale(' + (1.45 - .45 * e).toFixed(4) + ')';
-            sceneFrame.style.inset = iy.toFixed(2) + '% ' + ix.toFixed(2) + '%';
-            sceneFrame.style.setProperty('--frame', (1 - e * 1.6).toFixed(3));
-            sceneWin.style.setProperty('--fade', clamp((p - .8) / .2).toFixed(3));
-          }
-        }
-
-        // 3. Photos start zoomed in and settle as they rise into view
-        zooms.forEach(el => {
-          const host = el.closest('[data-zoom-host]') || el.parentElement;
-          const r = host.getBoundingClientRect();
-          if(r.bottom < -100 || r.top > vh + 100) return;
-          const t = easeOut(clamp((vh - r.top) / (vh * .95)));
-          const amt = parseFloat(el.dataset.zoom) || .25;
-          el.style.transform = 'scale(' + (1 + amt * (1 - t)).toFixed(4) + ')';
-        });
-
-        // 4. Film strip leans with scroll speed
-        if(reel){
-          const v = y - lastY;
-          lean += (clamp(v * -.08, -4, 4) - lean) * .18;
-          if(Math.abs(lean) < .01) lean = 0;
-          reel.style.transform = 'skewY(' + lean.toFixed(3) + 'deg)';
-          if(lean !== 0) request();
-        }
-        lastY = y;
-      }
-      function request(){ if(!queued){ queued = true; requestAnimationFrame(frame); } }
-      addEventListener('scroll', request, {passive:true});
-      addEventListener('resize', request);
-      frame();
-
-      // Pause the film strip while it is off screen
-      if(reel){
-        new IntersectionObserver(es => es.forEach(e => reel.classList.toggle('paused', !e.isIntersecting))).observe(reel);
-      }
     })();
   </script>
 
